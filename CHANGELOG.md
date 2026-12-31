@@ -1,3 +1,9 @@
+# v2.3.6
+## 12/31/2026
+
+1. [](#bugfix)
+    * A search with `query` sent as an array (`/search?query[]=foo`), as security scanners do, no longer fails with a 500; it counts as an empty search [#213](https://github.com/getgrav/grav-plugin-simplesearch/issues/213)
+
 # v2.3.5
 ## 11/03/2026
 

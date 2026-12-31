@@ -115,6 +115,10 @@ class SimplesearchPlugin extends Plugin
         /** @var Uri $uri */
         $uri = $this->grav['uri'];
         $query = $uri->param('query') ?: $uri->query('query');
+        // `?query[]=foo` arrives as an array, which is no search
+        if (is_array($query)) {
+            $query = '';
+        }
         $route = $this->config->get('plugins.simplesearch.route');
 
         // performance check for route
@@ -132,7 +136,7 @@ class SimplesearchPlugin extends Plugin
 
         // Explode query into multiple strings. Drop empty values
         // @phpstan-ignore-next-line
-        $this->query = array_filter(array_filter(explode(',', $query), 'trim'), 'strlen');
+        $this->query = array_filter(array_filter(explode(',', (string)$query), 'trim'), 'strlen');
 
         /** @var Taxonomy $taxonomy_map */
         $taxonomy_map = $this->grav['taxonomy'];
